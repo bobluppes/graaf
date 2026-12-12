@@ -25,6 +25,18 @@ struct DijkstraShortestPathSignedTypesTest : public testing::Test {
 TYPED_TEST_SUITE(DijkstraShortestPathSignedTypesTest,
                  utils::fixtures::weighted_graph_signed_types);
 
+struct read_counting_edge : public weighted_edge<int> {
+  explicit read_counting_edge(int weight) : weight{weight} {}
+
+  [[nodiscard]] int get_weight() const noexcept override {
+    ++reads;
+    return weight;
+  }
+
+  int weight{};
+  mutable int reads{0};
+};
+
 }  // namespace
 
 TYPED_TEST(DijkstraShortestPathTest, DijkstraMinimalShortestPath) {
@@ -175,6 +187,29 @@ TYPED_TEST(DijkstraShortestPathSignedTypesTest, DijkstraNegativeWeight) {
         }
       },
       std::invalid_argument);
+}
+
+TEST(DijkstraShortestPathEdgeScanTest, DijkstraScansEachVertexOnce) {
+  // GIVEN
+  directed_graph<int, read_counting_edge> graph{};
+
+  const auto start{graph.add_vertex(0)};
+  const auto hub{graph.add_vertex(1)};
+  const auto shortcut{graph.add_vertex(2)};
+  const auto leaf{graph.add_vertex(3)};
+  const auto unreachable{graph.add_vertex(4)};
+
+  graph.add_edge(start, hub, read_counting_edge{10});
+  graph.add_edge(start, shortcut, read_counting_edge{1});
+  graph.add_edge(shortcut, hub, read_counting_edge{1});
+  graph.add_edge(hub, leaf, read_counting_edge{1});
+
+  // WHEN
+  const auto path{dijkstra_shortest_path(graph, start, unreachable)};
+
+  // THEN
+  ASSERT_FALSE(path.has_value());
+  ASSERT_EQ(graph.get_edge(hub, leaf).reads, 1);
 }
 
 }  // namespace graaf::algorithm
