@@ -24,6 +24,18 @@ struct AStarShortestPathSignedTypesTest : public testing::Test {
 TYPED_TEST_SUITE(AStarShortestPathSignedTypesTest,
                  utils::fixtures::weighted_graph_signed_types);
 
+struct read_counting_edge : public weighted_edge<int> {
+  explicit read_counting_edge(int weight) : weight{weight} {}
+
+  [[nodiscard]] int get_weight() const noexcept override {
+    ++reads;
+    return weight;
+  }
+
+  int weight{};
+  mutable int reads{0};
+};
+
 }  // namespace
 
 // Graph with only one vertex.
@@ -252,6 +264,31 @@ TYPED_TEST(AStarShortestPathTest, AStarHeuristicImpact) {
             expected_total_weight);
   ASSERT_EQ(path_with_overestimating_heuristic->total_weight,
             expected_total_weight);
+}
+
+TEST(AStarShortestPathEdgeScanTest, AStarScansEachVertexOnce) {
+  // GIVEN
+  directed_graph<int, read_counting_edge> graph{};
+
+  const auto start{graph.add_vertex(0)};
+  const auto hub{graph.add_vertex(1)};
+  const auto shortcut{graph.add_vertex(2)};
+  const auto leaf{graph.add_vertex(3)};
+  const auto unreachable{graph.add_vertex(4)};
+
+  graph.add_edge(start, hub, read_counting_edge{10});
+  graph.add_edge(start, shortcut, read_counting_edge{1});
+  graph.add_edge(shortcut, hub, read_counting_edge{1});
+  graph.add_edge(hub, leaf, read_counting_edge{1});
+
+  const auto heuristic = [](vertex_id_t /*vertex*/) { return 0; };
+
+  // WHEN
+  const auto path{a_star_search(graph, start, unreachable, heuristic)};
+
+  // THEN
+  ASSERT_FALSE(path.has_value());
+  ASSERT_EQ(graph.get_edge(hub, leaf).reads, 1);
 }
 
 }  // namespace graaf::algorithm

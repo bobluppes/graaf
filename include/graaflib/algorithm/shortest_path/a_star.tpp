@@ -11,10 +11,13 @@ namespace detail {
 // only used to pick the next vertex to expand. This is intentionally kept
 // separate from path_vertex::dist_from_start, which reconstruct_path reports
 // as the path's total_weight and therefore must hold the true accumulated
-// cost (g_score), not the heuristic-inflated f_score.
+// cost (g_score), not the heuristic-inflated f_score. g_score is the cost the
+// entry was queued with, so entries superseded by a cheaper path can be
+// skipped.
 template <typename WEIGHT_T>
 struct a_star_open_set_item {
   vertex_id_t id;
+  WEIGHT_T g_score;
   WEIGHT_T f_score;
 
   [[nodiscard]] bool operator>(const a_star_open_set_item& other) const {
@@ -40,12 +43,6 @@ std::optional<graph_path<WEIGHT_T>> a_star_search(
                           std::greater<>>;
   a_star_queue_t open_set{};
 
-  // For vertex n, g_score[n] is the cost of the cheapest path from start to n
-  // currently known. It tracks the cost of reaching each vertex
-  std::unordered_map<vertex_id_t, WEIGHT_T> g_score;
-  // Initialize g_score map.
-  g_score[start_vertex] = 0;
-
   // vertex_info tracks, for each discovered vertex, the true accumulated
   // cost from start (dist_from_start = g_score) and its predecessor on the
   // cheapest known path. This is what reconstruct_path uses to build the
@@ -55,7 +52,7 @@ std::optional<graph_path<WEIGHT_T>> a_star_search(
   vertex_info[start_vertex] = {start_vertex, 0, start_vertex};
 
   // Initialize start vertex in open set queue
-  open_set.push(open_set_item{start_vertex, heuristic(start_vertex)});
+  open_set.push(open_set_item{start_vertex, 0, heuristic(start_vertex)});
 
   while (!open_set.empty()) {
     // Get the vertex with the lowest f_score
@@ -65,6 +62,10 @@ std::optional<graph_path<WEIGHT_T>> a_star_search(
     // Check if current vertex is the target
     if (current.id == target_vertex) {
       return reconstruct_path(start_vertex, target_vertex, vertex_info);
+    }
+
+    if (current.g_score > vertex_info[current.id].dist_from_start) {
+      continue;
     }
 
     // Iterate through neighboring vertices
@@ -81,17 +82,16 @@ std::optional<graph_path<WEIGHT_T>> a_star_search(
 
       // tentative_g_score is the distance from start to the neighbor through
       // current_vertex
-      WEIGHT_T tentative_g_score = g_score[current.id] + edge_weight;
+      WEIGHT_T tentative_g_score = current.g_score + edge_weight;
 
       // Checks if vertex_info doesn't contain neighbor yet.
       // But if it contains it, and the tentative_g_score is smaller,
       // we need to update vertex_info and add it to the open set.
       if (!vertex_info.contains(neighbor) ||
-          tentative_g_score < g_score[neighbor]) {
+          tentative_g_score < vertex_info[neighbor].dist_from_start) {
         // This path to neighbor is better than any previous one, so we need
         // to update our data. Update neighbor's g_score, f_score and previous
         // vertex on the path
-        g_score[neighbor] = tentative_g_score;
         auto f_score = tentative_g_score + heuristic(neighbor);
 
         // always update vertex_info[neighbor] with the true accumulated cost
@@ -102,7 +102,7 @@ std::optional<graph_path<WEIGHT_T>> a_star_search(
             current.id          // neighbor vertex came from current vertex
         };
 
-        open_set.push(open_set_item{neighbor, f_score});
+        open_set.push(open_set_item{neighbor, tentative_g_score, f_score});
       }
     }
   }
