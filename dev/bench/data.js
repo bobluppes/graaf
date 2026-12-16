@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1797401434923,
+  "lastUpdate": 1797401531203,
   "repoUrl": "https://github.com/bobluppes/graaf",
   "entries": {
     "Benchmark": [
@@ -13176,6 +13176,660 @@ window.BENCHMARK_DATA = {
             "value": 887480521.9999757,
             "unit": "ns/iter",
             "extra": "iterations: 1\ncpu: 887466638.0000064 ns\nthreads: 1"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "jns.wch@gmail.com",
+            "name": "Jonas Weich",
+            "username": "joweich"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "a21086ab53e0009f26bf0dd9b18d7eec42f1fc11",
+          "message": "perf: skip outdated open-set entries in a_star_search (#474)\n\nA vertex is pushed to the open set every time a cheaper path to it is\nfound, so it can be popped again with an outdated score. Those entries\nre-scanned the vertex's outgoing edges and re-evaluated the heuristic\nfor each neighbor. Each open-set entry now carries its g_score, and\nentries whose g_score is above the vertex's current best are skipped.\n\nThe separate g_score map always mirrored vertex_info's dist_from_start,\nso it is removed and vertex_info is used as the single source.\n\nThis is the same problem reported for dijkstra_shortest_path in #472.",
+          "timestamp": "2026-12-16T07:07:53+01:00",
+          "tree_id": "729530b7edc2f3ca0ed1dcef93d124d0e995b606",
+          "url": "https://github.com/bobluppes/graaf/commit/a21086ab53e0009f26bf0dd9b18d7eec42f1fc11"
+        },
+        "date": 1797401530631,
+        "tool": "googlecpp",
+        "benches": [
+          {
+            "name": "bm_add_primitive_numeric_edge/1000",
+            "value": 63776.47319629838,
+            "unit": "ns/iter",
+            "extra": "iterations: 10465\ncpu: 63796.95136168116 ns\nthreads: 1"
+          },
+          {
+            "name": "bm_add_primitive_numeric_edge/4096",
+            "value": 296638.0344085604,
+            "unit": "ns/iter",
+            "extra": "iterations: 2325\ncpu: 296696.6976344091 ns\nthreads: 1"
+          },
+          {
+            "name": "bm_add_primitive_numeric_edge/10000",
+            "value": 801703.7204163383,
+            "unit": "ns/iter",
+            "extra": "iterations: 769\ncpu: 801891.7659297728 ns\nthreads: 1"
+          },
+          {
+            "name": "bm_add_user_defined_edge/1000",
+            "value": 85614.85003055994,
+            "unit": "ns/iter",
+            "extra": "iterations: 8175\ncpu: 85631.43009174643 ns\nthreads: 1"
+          },
+          {
+            "name": "bm_add_user_defined_edge/4096",
+            "value": 420083.1571686276,
+            "unit": "ns/iter",
+            "extra": "iterations: 1667\ncpu: 420182.62327536196 ns\nthreads: 1"
+          },
+          {
+            "name": "bm_add_user_defined_edge/10000",
+            "value": 1239082.7590761147,
+            "unit": "ns/iter",
+            "extra": "iterations: 606\ncpu: 1239205.4603960486 ns\nthreads: 1"
+          },
+          {
+            "name": "bm_add_primitive_numeric_vertex/1000",
+            "value": 11046.970494983476,
+            "unit": "ns/iter",
+            "extra": "iterations: 69073\ncpu: 11044.573726347495 ns\nthreads: 1"
+          },
+          {
+            "name": "bm_add_primitive_numeric_vertex/4096",
+            "value": 43986.00418288429,
+            "unit": "ns/iter",
+            "extra": "iterations: 17213\ncpu: 43981.815255911206 ns\nthreads: 1"
+          },
+          {
+            "name": "bm_add_primitive_numeric_vertex/32768",
+            "value": 301392.55690331856,
+            "unit": "ns/iter",
+            "extra": "iterations: 2803\ncpu: 301387.9625401357 ns\nthreads: 1"
+          },
+          {
+            "name": "bm_add_primitive_numeric_vertex/262144",
+            "value": 2596750.1153846304,
+            "unit": "ns/iter",
+            "extra": "iterations: 312\ncpu: 2596590.368589744 ns\nthreads: 1"
+          },
+          {
+            "name": "bm_add_primitive_numeric_vertex/2097152",
+            "value": 21830640.25714308,
+            "unit": "ns/iter",
+            "extra": "iterations: 35\ncpu: 21830523.57142858 ns\nthreads: 1"
+          },
+          {
+            "name": "bm_add_primitive_numeric_vertex/10000000",
+            "value": 99449356.25000006,
+            "unit": "ns/iter",
+            "extra": "iterations: 8\ncpu: 99431178.62499996 ns\nthreads: 1"
+          },
+          {
+            "name": "bm_add_user_defined_vertex/1000",
+            "value": 56012.24910000013,
+            "unit": "ns/iter",
+            "extra": "iterations: 10000\ncpu: 56013.09860000007 ns\nthreads: 1"
+          },
+          {
+            "name": "bm_add_user_defined_vertex/4096",
+            "value": 203608.69141347535,
+            "unit": "ns/iter",
+            "extra": "iterations: 3785\ncpu: 200781.99894319658 ns\nthreads: 1"
+          },
+          {
+            "name": "bm_add_user_defined_vertex/32768",
+            "value": 1645222.8730853607,
+            "unit": "ns/iter",
+            "extra": "iterations: 457\ncpu: 1645198.4485776792 ns\nthreads: 1"
+          },
+          {
+            "name": "bm_add_user_defined_vertex/262144",
+            "value": 13797241.500000177,
+            "unit": "ns/iter",
+            "extra": "iterations: 52\ncpu: 13701180.923076877 ns\nthreads: 1"
+          },
+          {
+            "name": "bm_add_user_defined_vertex/2097152",
+            "value": 103504321.24999997,
+            "unit": "ns/iter",
+            "extra": "iterations: 8\ncpu: 103502058.12499969 ns\nthreads: 1"
+          },
+          {
+            "name": "bm_add_user_defined_vertex/10000000",
+            "value": 603017553.0000008,
+            "unit": "ns/iter",
+            "extra": "iterations: 1\ncpu: 600268641.9999996 ns\nthreads: 1"
+          },
+          {
+            "name": "bm_bfs_shortest_path/web_google",
+            "value": 480456500.50000435,
+            "unit": "ns/iter",
+            "extra": "iterations: 2\ncpu: 480445556.99999946 ns\nthreads: 1"
+          },
+          {
+            "name": "bm_bfs_shortest_path/web_berkstan",
+            "value": 292718031.50000155,
+            "unit": "ns/iter",
+            "extra": "iterations: 2\ncpu: 292714142.4999995 ns\nthreads: 1"
+          },
+          {
+            "name": "bm_breadth_first_search/web_google",
+            "value": 95729534.1428558,
+            "unit": "ns/iter",
+            "extra": "iterations: 7\ncpu: 95727643.42857149 ns\nthreads: 1"
+          },
+          {
+            "name": "bm_breadth_first_search/web_berkstan",
+            "value": 66216668.99999923,
+            "unit": "ns/iter",
+            "extra": "iterations: 11\ncpu: 66215625.54545464 ns\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_cliques/100/2",
+            "value": 0.12322071554129414,
+            "unit": "ms/iter",
+            "extra": "iterations: 7168\ncpu: 0.12321445647321386 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_cliques/512/2",
+            "value": 1.664368268421082,
+            "unit": "ms/iter",
+            "extra": "iterations: 380\ncpu: 1.664329892105268 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_cliques/4096/2",
+            "value": 96.01290585714294,
+            "unit": "ms/iter",
+            "extra": "iterations: 7\ncpu: 96.00889014285688 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_cliques/10000/2",
+            "value": 847.3056339999943,
+            "unit": "ms/iter",
+            "extra": "iterations: 1\ncpu: 847.2682139999961 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_cliques/100/8",
+            "value": 0.7316429340753433,
+            "unit": "ms/iter",
+            "extra": "iterations: 1168\ncpu: 0.7316301344178086 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_cliques/512/8",
+            "value": 5.584570664473756,
+            "unit": "ms/iter",
+            "extra": "iterations: 152\ncpu: 5.584477250000032 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_cliques/4096/8",
+            "value": 154.80153100000038,
+            "unit": "ms/iter",
+            "extra": "iterations: 4\ncpu: 154.79433774999939 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_cliques/10000/8",
+            "value": 1663.6925630000121,
+            "unit": "ms/iter",
+            "extra": "iterations: 1\ncpu: 1663.640475000001 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_cliques/100/32",
+            "value": 3.625797294392511,
+            "unit": "ms/iter",
+            "extra": "iterations: 214\ncpu: 3.6256303691588676 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_cliques/512/32",
+            "value": 23.807030333333216,
+            "unit": "ms/iter",
+            "extra": "iterations: 33\ncpu: 23.80630009090906 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_cliques/4096/32",
+            "value": 438.04532699999754,
+            "unit": "ms/iter",
+            "extra": "iterations: 2\ncpu: 438.0383720000012 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_cliques/10000/32",
+            "value": 3500.4921809999987,
+            "unit": "ms/iter",
+            "extra": "iterations: 1\ncpu: 3500.3680209999998 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_connected_cliques/100/2",
+            "value": 0.20755129703669034,
+            "unit": "ms/iter",
+            "extra": "iterations: 4252\ncpu: 0.20754845249294565 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_connected_cliques/512/2",
+            "value": 2.167801033950641,
+            "unit": "ms/iter",
+            "extra": "iterations: 324\ncpu: 2.1677356913580255 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_connected_cliques/4096/2",
+            "value": 115.39392733333405,
+            "unit": "ms/iter",
+            "extra": "iterations: 6\ncpu: 115.39080300000039 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_connected_cliques/10000/2",
+            "value": 808.1438920000039,
+            "unit": "ms/iter",
+            "extra": "iterations: 1\ncpu: 808.1055999999976 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_connected_cliques/100/8",
+            "value": 1.1267293892215495,
+            "unit": "ms/iter",
+            "extra": "iterations: 668\ncpu: 1.126723802395208 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_connected_cliques/512/8",
+            "value": 7.695913275861993,
+            "unit": "ms/iter",
+            "extra": "iterations: 87\ncpu: 7.695734563218392 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_connected_cliques/4096/8",
+            "value": 290.3246779999904,
+            "unit": "ms/iter",
+            "extra": "iterations: 2\ncpu: 290.31731999999977 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_connected_cliques/10000/8",
+            "value": 1951.1335730000212,
+            "unit": "ms/iter",
+            "extra": "iterations: 1\ncpu: 1951.0661680000042 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_connected_cliques/100/32",
+            "value": 5.657321789855182,
+            "unit": "ms/iter",
+            "extra": "iterations: 138\ncpu: 5.657328289855076 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_connected_cliques/512/32",
+            "value": 35.27612231818141,
+            "unit": "ms/iter",
+            "extra": "iterations: 22\ncpu: 35.27555018181807 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_connected_cliques/4096/32",
+            "value": 512.0561499999923,
+            "unit": "ms/iter",
+            "extra": "iterations: 2\ncpu: 512.027932499997 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_connected_cliques/10000/32",
+            "value": 3758.6713729999983,
+            "unit": "ms/iter",
+            "extra": "iterations: 1\ncpu: 3758.573146999993 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_cliques/100/1000",
+            "value": 7.037036836956459,
+            "unit": "ms/iter",
+            "extra": "iterations: 92\ncpu: 7.036772499999885 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_cliques/512/1000",
+            "value": 239.0059627499994,
+            "unit": "ms/iter",
+            "extra": "iterations: 4\ncpu: 238.99546200000188 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_cliques/1000/1000",
+            "value": 928.8075239999785,
+            "unit": "ms/iter",
+            "extra": "iterations: 1\ncpu: 928.7728890000011 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_cliques/100/10",
+            "value": 1.1065947424242495,
+            "unit": "ms/iter",
+            "extra": "iterations: 660\ncpu: 1.1065375924242418 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_cliques/512/10",
+            "value": 7.165157311827829,
+            "unit": "ms/iter",
+            "extra": "iterations: 93\ncpu: 7.165066419354792 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_cliques/4096/10",
+            "value": 288.6099600000023,
+            "unit": "ms/iter",
+            "extra": "iterations: 3\ncpu: 288.5914543333333 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_cliques/10000/10",
+            "value": 3142.0293470000047,
+            "unit": "ms/iter",
+            "extra": "iterations: 1\ncpu: 3141.969630999995 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_cliques/100/60",
+            "value": 4.776324703125168,
+            "unit": "ms/iter",
+            "extra": "iterations: 128\ncpu: 4.775859359374968 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_cliques/512/60",
+            "value": 44.75176000000098,
+            "unit": "ms/iter",
+            "extra": "iterations: 14\ncpu: 44.75106257142869 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_cliques/4096/60",
+            "value": 660.2682630000061,
+            "unit": "ms/iter",
+            "extra": "iterations: 1\ncpu: 660.2122180000123 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_cliques/10000/60",
+            "value": 4034.625854000012,
+            "unit": "ms/iter",
+            "extra": "iterations: 1\ncpu: 4034.48937200001 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_connected_cliques/100/10",
+            "value": 1.6662047111650542,
+            "unit": "ms/iter",
+            "extra": "iterations: 412\ncpu: 1.666132536407768 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_connected_cliques/512/10",
+            "value": 11.136600365079273,
+            "unit": "ms/iter",
+            "extra": "iterations: 63\ncpu: 11.136105380952387 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_connected_cliques/4096/10",
+            "value": 260.29817500000263,
+            "unit": "ms/iter",
+            "extra": "iterations: 2\ncpu: 260.30261850000613 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_connected_cliques/10000/10",
+            "value": 2745.156094000009,
+            "unit": "ms/iter",
+            "extra": "iterations: 1\ncpu: 2745.053615999993 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_connected_cliques/100/60",
+            "value": 6.662606670212707,
+            "unit": "ms/iter",
+            "extra": "iterations: 94\ncpu: 6.6621344893616925 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_connected_cliques/512/60",
+            "value": 71.44834690000152,
+            "unit": "ms/iter",
+            "extra": "iterations: 10\ncpu: 71.44764640000005 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_connected_cliques/4096/60",
+            "value": 855.1007770000183,
+            "unit": "ms/iter",
+            "extra": "iterations: 1\ncpu: 855.0728019999951 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_connected_cliques/10000/60",
+            "value": 4206.865117999996,
+            "unit": "ms/iter",
+            "extra": "iterations: 1\ncpu: 4206.728744999992 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_random_cliques/100",
+            "value": 2.166767246861902,
+            "unit": "ms/iter",
+            "extra": "iterations: 478\ncpu: 2.1667524811715677 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_random_cliques/512",
+            "value": 18.99454773809493,
+            "unit": "ms/iter",
+            "extra": "iterations: 42\ncpu: 18.993711904761717 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_random_cliques/4096",
+            "value": 441.22141950001037,
+            "unit": "ms/iter",
+            "extra": "iterations: 2\ncpu: 441.2047460000039 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_random_cliques/10000",
+            "value": 3188.5715770000047,
+            "unit": "ms/iter",
+            "extra": "iterations: 1\ncpu: 3188.451164 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_connected_random_cliques/100",
+            "value": 3.4625581614678893,
+            "unit": "ms/iter",
+            "extra": "iterations: 545\ncpu: 3.4624277577981575 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_connected_random_cliques/512",
+            "value": 26.24207319047671,
+            "unit": "ms/iter",
+            "extra": "iterations: 42\ncpu: 26.240795238095416 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_connected_random_cliques/4096",
+            "value": 468.3640579999917,
+            "unit": "ms/iter",
+            "extra": "iterations: 2\ncpu: 468.34467000000046 ms\nthreads: 1"
+          },
+          {
+            "name": "bron_kerbosh_connected_random_cliques/10000",
+            "value": 3673.578929000001,
+            "unit": "ms/iter",
+            "extra": "iterations: 1\ncpu: 3673.474209999995 ms\nthreads: 1"
+          },
+          {
+            "name": "bm_dijkstra_shortest_path/web_google",
+            "value": 2155342877.999999,
+            "unit": "ns/iter",
+            "extra": "iterations: 1\ncpu: 2155134721.00001 ns\nthreads: 1"
+          },
+          {
+            "name": "bm_dijkstra_shortest_path/web_berkstan",
+            "value": 3254205779.000017,
+            "unit": "ns/iter",
+            "extra": "iterations: 1\ncpu: 3254058817.0000005 ns\nthreads: 1"
+          },
+          {
+            "name": "bm_dijkstra_shortest_paths/web_google",
+            "value": 3669705252,
+            "unit": "ns/iter",
+            "extra": "iterations: 1\ncpu: 3669553752.999988 ns\nthreads: 1"
+          },
+          {
+            "name": "bm_dijkstra_shortest_paths/web_berkstan",
+            "value": 4107771501.000002,
+            "unit": "ns/iter",
+            "extra": "iterations: 1\ncpu: 4107593933.9999933 ns\nthreads: 1"
+          },
+          {
+            "name": "bm_greedy_graph_coloring/web_google",
+            "value": 548302296.9999923,
+            "unit": "ns/iter",
+            "extra": "iterations: 1\ncpu: 548301151.0000039 ns\nthreads: 1"
+          },
+          {
+            "name": "bm_greedy_graph_coloring/web_berkstan",
+            "value": 349460218.4999991,
+            "unit": "ns/iter",
+            "extra": "iterations: 2\ncpu: 349416454.5000018 ns\nthreads: 1"
+          },
+          {
+            "name": "bm_kruskal/web_google",
+            "value": 1095289417.999993,
+            "unit": "ns/iter",
+            "extra": "iterations: 1\ncpu: 1095268214.000015 ns\nthreads: 1"
+          },
+          {
+            "name": "bm_kruskal/web_berkstan",
+            "value": 1488537213.0000007,
+            "unit": "ns/iter",
+            "extra": "iterations: 1\ncpu: 1488493886.9999757 ns\nthreads: 1"
+          },
+          {
+            "name": "pagerank_fixed_iterations/1024/4/0",
+            "value": 0.09643759022711634,
+            "unit": "ms/iter",
+            "extra": "iterations: 7265\ncpu: 0.09641749167240166 ms\nthreads: 1"
+          },
+          {
+            "name": "pagerank_fixed_iterations/4096/4/0",
+            "value": 0.5829235153018809,
+            "unit": "ms/iter",
+            "extra": "iterations: 1209\ncpu: 0.5828936468155403 ms\nthreads: 1"
+          },
+          {
+            "name": "pagerank_fixed_iterations/16384/4/0",
+            "value": 3.382582854369,
+            "unit": "ms/iter",
+            "extra": "iterations: 206\ncpu: 3.3823489708737497 ms\nthreads: 1"
+          },
+          {
+            "name": "pagerank_fixed_iterations/65536/4/0",
+            "value": 14.760693170212877,
+            "unit": "ms/iter",
+            "extra": "iterations: 47\ncpu: 14.76008968085113 ms\nthreads: 1"
+          },
+          {
+            "name": "pagerank_fixed_iterations/1024/16/0",
+            "value": 0.25490539631675907,
+            "unit": "ms/iter",
+            "extra": "iterations: 2715\ncpu: 0.25488783867403453 ms\nthreads: 1"
+          },
+          {
+            "name": "pagerank_fixed_iterations/4096/16/0",
+            "value": 1.8227236282722918,
+            "unit": "ms/iter",
+            "extra": "iterations: 382\ncpu: 1.8226431701571197 ms\nthreads: 1"
+          },
+          {
+            "name": "pagerank_fixed_iterations/16384/16/0",
+            "value": 7.433021053763332,
+            "unit": "ms/iter",
+            "extra": "iterations: 93\ncpu: 7.432439387096709 ms\nthreads: 1"
+          },
+          {
+            "name": "pagerank_fixed_iterations/65536/16/0",
+            "value": 27.868582653846595,
+            "unit": "ms/iter",
+            "extra": "iterations: 26\ncpu: 27.86768096153808 ms\nthreads: 1"
+          },
+          {
+            "name": "pagerank_fixed_iterations/1024/4/50",
+            "value": 0.06523891296279229,
+            "unit": "ms/iter",
+            "extra": "iterations: 10777\ncpu: 0.06511033107543839 ms\nthreads: 1"
+          },
+          {
+            "name": "pagerank_fixed_iterations/4096/4/50",
+            "value": 0.28741176037814287,
+            "unit": "ms/iter",
+            "extra": "iterations: 2433\ncpu: 0.28739621496095247 ms\nthreads: 1"
+          },
+          {
+            "name": "pagerank_fixed_iterations/16384/4/50",
+            "value": 1.9458803770949158,
+            "unit": "ms/iter",
+            "extra": "iterations: 358\ncpu: 1.9458118100558626 ms\nthreads: 1"
+          },
+          {
+            "name": "pagerank_fixed_iterations/65536/4/50",
+            "value": 8.424401829268074,
+            "unit": "ms/iter",
+            "extra": "iterations: 82\ncpu: 8.424081109756075 ms\nthreads: 1"
+          },
+          {
+            "name": "pagerank_until_convergence/1024/4/0",
+            "value": 0.2923266416702122,
+            "unit": "ms/iter",
+            "extra": "iterations: 2347\ncpu: 0.2923168649339526 ms\nthreads: 1"
+          },
+          {
+            "name": "pagerank_until_convergence/4096/4/0",
+            "value": 1.4084355787475873,
+            "unit": "ms/iter",
+            "extra": "iterations: 527\ncpu: 1.4084090398482123 ms\nthreads: 1"
+          },
+          {
+            "name": "pagerank_until_convergence/16384/4/0",
+            "value": 6.357254624999834,
+            "unit": "ms/iter",
+            "extra": "iterations: 104\ncpu: 6.357186480769337 ms\nthreads: 1"
+          },
+          {
+            "name": "pagerank_until_convergence/65536/4/0",
+            "value": 29.834087565218248,
+            "unit": "ms/iter",
+            "extra": "iterations: 23\ncpu: 29.833749826087054 ms\nthreads: 1"
+          },
+          {
+            "name": "pagerank_until_convergence/1024/4/50",
+            "value": 0.2502294283620356,
+            "unit": "ms/iter",
+            "extra": "iterations: 2729\ncpu: 0.25022168926347005 ms\nthreads: 1"
+          },
+          {
+            "name": "pagerank_until_convergence/4096/4/50",
+            "value": 1.0916106081080923,
+            "unit": "ms/iter",
+            "extra": "iterations: 666\ncpu: 1.091604157657663 ms\nthreads: 1"
+          },
+          {
+            "name": "pagerank_until_convergence/16384/4/50",
+            "value": 4.855986636363519,
+            "unit": "ms/iter",
+            "extra": "iterations: 143\ncpu: 4.855642377622372 ms\nthreads: 1"
+          },
+          {
+            "name": "pagerank_until_convergence/65536/4/50",
+            "value": 23.550592517241952,
+            "unit": "ms/iter",
+            "extra": "iterations: 29\ncpu: 23.54965093103433 ms\nthreads: 1"
+          },
+          {
+            "name": "bm_prim/web_google",
+            "value": 160233117.4000028,
+            "unit": "ns/iter",
+            "extra": "iterations: 5\ncpu: 160230670.99999934 ns\nthreads: 1"
+          },
+          {
+            "name": "bm_prim/web_berkstan",
+            "value": 192701727.2499967,
+            "unit": "ns/iter",
+            "extra": "iterations: 4\ncpu: 192692938.99999696 ns\nthreads: 1"
+          },
+          {
+            "name": "bm_welsh_powell_coloring/web_google",
+            "value": 925494495.0000094,
+            "unit": "ns/iter",
+            "extra": "iterations: 1\ncpu: 925386918.0000151 ns\nthreads: 1"
+          },
+          {
+            "name": "bm_welsh_powell_coloring/web_berkstan",
+            "value": 1020319222.0000119,
+            "unit": "ns/iter",
+            "extra": "iterations: 1\ncpu: 1020205767.9999825 ns\nthreads: 1"
           }
         ]
       }
