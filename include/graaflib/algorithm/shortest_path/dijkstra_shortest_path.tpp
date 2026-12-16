@@ -28,6 +28,10 @@ std::optional<graph_path<WEIGHT_T>> dijkstra_shortest_path(
       break;
     }
 
+    if (current.dist_from_start > vertex_info[current.id].dist_from_start) {
+      continue;
+    }
+
     for (const auto& neighbor : graph.get_neighbors(current.id)) {
       WEIGHT_T edge_weight = get_weight(graph.get_edge(current.id, neighbor));
 
