@@ -24,6 +24,7 @@
 - [Cycle Detection Algorithms](algorithms/cycle-detection/README.md)
   - [DFS Based Cycle Detection](algorithms/cycle-detection/dfs-based.md)
 - [Minimum Spanning Tree](algorithms/minimum-spanning-tree/README.md)
+  - [Borůvka's Algorithm](algorithms/minimum-spanning-tree/boruvka.md)
   - [Kruskal's Algorithm](algorithms/minimum-spanning-tree/kruskal.md)
   - [Prim's Algorithm](algorithms/minimum-spanning-tree/prim.md)
 - [Ranking Algorithms](algorithms/ranking/README.md)
