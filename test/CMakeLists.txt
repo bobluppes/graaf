@@ -41,6 +41,20 @@ endif ()
 target_include_directories(${PROJECT_NAME}_test PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/../include)
 target_include_directories(${PROJECT_NAME}_test PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
+# Give the benchmark helpers a small SNAP fixture even with SKIP_BENCHMARKS.
+set(GRAAF_PERF_DATASET_DIR "${CMAKE_CURRENT_SOURCE_DIR}/perf")
+set(GRAAF_WEB_GOOGLE_FILENAME "graph.txt")
+set(GRAAF_WEB_BERK_STAN_FILENAME "missing.txt")
+configure_file(
+        ../perf/common/dataset_dir.h.in
+        generated/common/dataset_dir.h
+        @ONLY
+)
+target_include_directories(${PROJECT_NAME}_test PRIVATE
+        ${CMAKE_CURRENT_SOURCE_DIR}/../perf
+        ${CMAKE_CURRENT_BINARY_DIR}/generated
+)
+
 target_link_libraries(
         ${PROJECT_NAME}_test
         PRIVATE
