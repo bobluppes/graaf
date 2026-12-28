@@ -2,6 +2,7 @@
 
 #include <graaflib/types.h>
 
+#include <stdexcept>
 #include <vector>
 
 namespace graaf::utils::scenarios {
@@ -15,6 +16,18 @@ struct scenario {
   // so on...
   std::vector<vertex_id_t> vertex_ids{};
 };
+
+// Scenario diagrams use distinct vertex values as labels.
+template <typename GRAPH_T>
+[[nodiscard]] vertex_id_t vertex_id_for(
+    const GRAPH_T& graph, const typename GRAPH_T::vertex_t& value) {
+  for (const auto& [id, vertex] : graph.get_vertices()) {
+    if (vertex == value) {
+      return id;
+    }
+  }
+  throw std::out_of_range{"Vertex value not found in scenario"};
+}
 
 /**
  * Creates a scenario containing a tree structured graph. In the visualization
