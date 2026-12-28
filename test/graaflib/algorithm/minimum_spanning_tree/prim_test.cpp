@@ -4,12 +4,36 @@
 
 #include <functional>
 #include <unordered_set>
+#include <vector>
 
 namespace graaf::algorithm {
 
 namespace {
 
+using utils::scenarios::vertex_id_for;
+using graph_t = undirected_graph<int, int>;
 using mst_tree_t = tree<vertex_id_t, int>;
+
+struct branch {
+  int weight;
+  int vertex_value;
+  std::vector<branch> children{};
+};
+
+void add_branches(const graph_t& graph, mst_tree_t::tree_node& parent,
+                  const std::vector<branch>& branches) {
+  for (const auto& [weight, vertex, children] : branches) {
+    auto* child{parent.add_child(weight, vertex_id_for(graph, vertex))};
+    add_branches(graph, *child, children);
+  }
+}
+
+[[nodiscard]] mst_tree_t expected_tree(const graph_t& graph, vertex_id_t root,
+                                       const std::vector<branch>& branches) {
+  mst_tree_t result{root};
+  add_branches(graph, *result.root(), branches);
+  return result;
+}
 
 // Recursive on purpose: only used in this test file to compare the small,
 // hand-built trees below, so recursion depth is bounded by construction and
@@ -70,8 +94,6 @@ bool trees_equal(const mst_tree_t::tree_node& lhs,
 
 TEST(PrimMstTest, SingleVertex) {
   // GIVEN
-  using graph_t = undirected_graph<int, int>;
-
   graph_t graph{};
   const auto start_vertex{graph.add_vertex(10)};
 
@@ -87,8 +109,6 @@ TEST(PrimMstTest, SingleVertex) {
 
 TEST(PrimMstTest, DisconnectedGraph) {
   // GIVEN
-  using graph_t = undirected_graph<int, int>;
-
   graph_t graph{};
   const auto start_vertex{graph.add_vertex(10)};
   [[maybe_unused]] const auto vertex_1{graph.add_vertex(20)};
@@ -105,8 +125,6 @@ TEST(PrimMstTest, DisconnectedGraph) {
 
 TEST(PrimMstTest, SingleEdge) {
   // GIVEN
-  using graph_t = undirected_graph<int, int>;
-
   graph_t graph{};
 
   const auto start_vertex{graph.add_vertex(10)};
@@ -114,11 +132,7 @@ TEST(PrimMstTest, SingleEdge) {
 
   graph.add_edge(start_vertex, vertex_1, 100);
 
-  const auto expected{[&] {
-    mst_tree_t res{start_vertex};
-    [[maybe_unused]] auto* child_1{res.root()->add_child(100, vertex_1)};
-    return res;
-  }()};
+  const auto expected{expected_tree(graph, start_vertex, {{100, 20}})};
 
   // WHEN
   const auto mst{prim_minimum_spanning_tree(graph, start_vertex)};
@@ -130,26 +144,21 @@ TEST(PrimMstTest, SingleEdge) {
 
 TEST(PrimMstTest, TreeGraphStartAtRoot) {
   // GIVEN
-  using graph_t = undirected_graph<int, int>;
-  const auto [graph,
-              vertex_ids]{utils::scenarios::create_tree_scenario<graph_t>()};
+  const auto scenario{utils::scenarios::create_tree_scenario<graph_t>()};
 
   // We start at the root node of the tree
-  const auto start_vertex{vertex_ids[0]};
+  const auto start_vertex{vertex_id_for(scenario.graph, 10)};
 
   // Since the graph is a tree we expect all edges in the graph, oriented
   // away from the start vertex.
-  const auto expected{[&] {
-    mst_tree_t res{start_vertex};
-    [[maybe_unused]] auto* child_1{res.root()->add_child(100, vertex_ids[1])};
-    auto* node_2{res.root()->add_child(200, vertex_ids[2])};
-    [[maybe_unused]] auto* child_3{node_2->add_child(300, vertex_ids[3])};
-    [[maybe_unused]] auto* child_4{node_2->add_child(400, vertex_ids[4])};
-    return res;
-  }()};
+  const std::vector<branch> branches{
+      {100, 20},
+      {200, 30, {{300, 40}, {400, 50}}},
+  };
+  const auto expected{expected_tree(scenario.graph, start_vertex, branches)};
 
   // WHEN
-  const auto mst{prim_minimum_spanning_tree(graph, start_vertex)};
+  const auto mst{prim_minimum_spanning_tree(scenario.graph, start_vertex)};
 
   // THEN
   ASSERT_TRUE(mst.has_value());
@@ -158,26 +167,20 @@ TEST(PrimMstTest, TreeGraphStartAtRoot) {
 
 TEST(PrimMstTest, TreeGraphStartAtLeaf) {
   // GIVEN
-  using graph_t = undirected_graph<int, int>;
-  const auto [graph,
-              vertex_ids]{utils::scenarios::create_tree_scenario<graph_t>()};
+  const auto scenario{utils::scenarios::create_tree_scenario<graph_t>()};
 
   // We start at a leaf node of the tree
-  const auto start_vertex{vertex_ids[3]};
+  const auto start_vertex{vertex_id_for(scenario.graph, 40)};
 
   // Since the graph is a tree we expect all edges in the graph, now oriented
   // outwards from the leaf we started at instead of the original root.
-  const auto expected{[&] {
-    mst_tree_t res{start_vertex};
-    auto* node_2{res.root()->add_child(300, vertex_ids[2])};
-    auto* node_0{node_2->add_child(200, vertex_ids[0])};
-    [[maybe_unused]] auto* child_4{node_2->add_child(400, vertex_ids[4])};
-    [[maybe_unused]] auto* child_1{node_0->add_child(100, vertex_ids[1])};
-    return res;
-  }()};
+  const std::vector<branch> branches{
+      {300, 30, {{200, 10, {{100, 20}}}, {400, 50}}},
+  };
+  const auto expected{expected_tree(scenario.graph, start_vertex, branches)};
 
   // WHEN
-  const auto mst{prim_minimum_spanning_tree(graph, start_vertex)};
+  const auto mst{prim_minimum_spanning_tree(scenario.graph, start_vertex)};
 
   // THEN
   ASSERT_TRUE(mst.has_value());
@@ -186,22 +189,18 @@ TEST(PrimMstTest, TreeGraphStartAtLeaf) {
 
 TEST(PrimMstTest, SimpleGraph) {
   // GIVEN
-  using graph_t = undirected_graph<int, int>;
-  const auto [graph, vertex_ids]{
+  const auto scenario{
       utils::scenarios::create_simple_graph_scenario<graph_t>()};
-  const auto start_vertex{vertex_ids[1]};
+  const auto start_vertex{vertex_id_for(scenario.graph, 20)};
 
-  const auto expected{[&] {
-    mst_tree_t res{start_vertex};
-    [[maybe_unused]] auto* child_0{res.root()->add_child(100, vertex_ids[0])};
-    auto* node_2{res.root()->add_child(200, vertex_ids[2])};
-    auto* node_3{node_2->add_child(400, vertex_ids[3])};
-    [[maybe_unused]] auto* child_4{node_3->add_child(500, vertex_ids[4])};
-    return res;
-  }()};
+  const std::vector<branch> branches{
+      {100, 10},
+      {200, 30, {{400, 40, {{500, 50}}}}},
+  };
+  const auto expected{expected_tree(scenario.graph, start_vertex, branches)};
 
   // WHEN
-  const auto mst{prim_minimum_spanning_tree(graph, start_vertex)};
+  const auto mst{prim_minimum_spanning_tree(scenario.graph, start_vertex)};
 
   // THEN
   ASSERT_TRUE(mst.has_value());
